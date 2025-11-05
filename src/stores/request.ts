@@ -1,7 +1,7 @@
 import requestAxios from "@/axios/request";
 import { defineStore } from "pinia";
 import { computed } from "vue";
-import { useAuthStore } from "./auth";
+import { useAuthStore } from "./authStore";
 import { useErrorsStore } from "./errors";
 
 export const useRequestStore = defineStore("request", {
@@ -23,7 +23,7 @@ export const useRequestStore = defineStore("request", {
 			const errorsStore = useErrorsStore();
 			try {
 				const authStore = useAuthStore();
-				const token = computed(() => authStore.getToken);
+				const token = computed(() => authStore.token);
 				const { data } = await requestAxios.post(`/requests.json?auth=${token.value}`, payload);
 				this.addRequest({ ...payload, id: data.name });
 				errorsStore.setMessage({ value: "Заявка успешно создана", type: "primary" }, 4000);
@@ -35,7 +35,7 @@ export const useRequestStore = defineStore("request", {
 			const errorsStore = useErrorsStore();
 			try {
 				const authStore = useAuthStore();
-				const token = computed(() => authStore.getToken);
+				const token = computed(() => authStore.token);
 				const { data } = await requestAxios.get(`/requests.json?auth=${token.value}`);
 				const requests = Object.keys(data).map((id) => ({ ...data[id], id }));
 				this.setRequests(requests);
@@ -47,7 +47,7 @@ export const useRequestStore = defineStore("request", {
 			const errorsStore = useErrorsStore();
 			try {
 				const authStore = useAuthStore();
-				const token = computed(() => authStore.getToken);
+				const token = computed(() => authStore.token);
 				const { data } = await requestAxios.get(`/requests/${id}.json?auth=${token.value}`);
 				return data;
 			} catch (error: any) {
@@ -58,7 +58,7 @@ export const useRequestStore = defineStore("request", {
 			const errorsStore = useErrorsStore();
 			try {
 				const authStore = useAuthStore();
-				const token = computed(() => authStore.getToken);
+				const token = computed(() => authStore.token);
 				await requestAxios.delete(`/requests/${id}.json?auth=${token.value}`);
 				errorsStore.setMessage({ value: "Заявка удалена", type: "primary" }, 2000);
 			} catch (error: any) {
@@ -69,7 +69,7 @@ export const useRequestStore = defineStore("request", {
 			const errorsStore = useErrorsStore();
 			try {
 				const authStore = useAuthStore();
-				const token = computed(() => authStore.getToken);
+				const token = computed(() => authStore.token);
 				await requestAxios.put(`/requests/${request.id}.json?auth=${token.value}`, request);
 				errorsStore.setMessage({ value: "Заявка обновлена", type: "primary" }, 2000);
 			} catch (error: any) {

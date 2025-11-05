@@ -1,10 +1,10 @@
-type ErrorCodes = Record<string, string>;
+type ErrorCode = "INVALID_LOGIN_CREDENTIALS" | "auth";
 
-const ERROR_CODES: ErrorCodes = {
+const ERROR_CODES: Record<ErrorCode, string> = {
 	INVALID_LOGIN_CREDENTIALS: "Неправильный email или пароль",
 	auth: "Пожалуйста войдите в систему",
 };
 
-export function error(code: string) {
-	return ERROR_CODES[code] ? ERROR_CODES[code] : "Неизвестная ошибка";
+export function error(code: ErrorCode) {
+	return ERROR_CODES[code] ?? "Неизвестная ошибка";
 }

@@ -1,6 +1,6 @@
 import * as yup from "yup";
 import { useField, useForm } from "vee-validate";
-import { useAuthStore } from "@/stores/auth";
+import { useAuthStore } from "@/stores/authStore";
 import { useRouter } from "vue-router";
 
 export function useLoginForm() {
@@ -12,7 +12,7 @@ export function useLoginForm() {
 	const onSubmit = handleSubmit(async (values) => {
 		try {
 			await authStore.login(values);
-			router.push("/");
+			router.push("/home");
 		} catch (e) {}
 	});
 

@@ -7,10 +7,10 @@
 		<nav class="nav">
 			<ul>
 				<li>
-					<RouterLink to="/">Заявки</RouterLink>
+					<RouterLink to="/home">Заявки</RouterLink>
 				</li>
 				<li>
-					<RouterLink to="/help">Помощь</RouterLink>
+					<RouterLink to="/home/help">Помощь</RouterLink>
 				</li>
 				<li>
 					<a
@@ -32,7 +32,7 @@
 </template>
 
 <script setup lang="ts">
-import { useAuthStore } from "@/stores/auth";
+import { useAuthStore } from "@/stores/authStore";
 import { useSidebarStore } from "@/stores/sidebar";
 import { RouterLink, useRouter } from "vue-router";
 
