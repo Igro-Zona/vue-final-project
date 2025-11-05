@@ -1,41 +1,45 @@
+import MainLayout from "@/layouts/MainLayout.vue";
+import AuthLayout from "@/layouts/AuthLayout.vue";
+import AuthView from "@/views/AuthView.vue";
 import { useAuthStore } from "@/stores/auth";
-import HomeView from "@/views/HomeView.vue";
 import { createRouter, createWebHistory, type RouteRecordRaw } from "vue-router";
 
 const routes: RouteRecordRaw[] = [
 	{
 		path: "/",
-		name: "Home",
-		component: HomeView,
+		component: MainLayout,
+		children: [
+			{
+				path: "",
+				name: "Home",
+				component: () => import("@/views/HomeView.vue"),
+			},
+			{
+				path: "help",
+				name: "Help",
+				component: () => import("../views/HelpView.vue"),
+			},
+			{
+				path: "request/:id",
+				name: "Request",
+				component: () => import("../views/RequestView.vue"),
+			},
+		],
 		meta: {
-			layout: "main",
-			auth: true,
-		},
-	},
-	{
-		path: "/help",
-		name: "Help",
-		component: () => import("../views/HelpView.vue"),
-		meta: {
-			layout: "main",
-			auth: true,
-		},
-	},
-	{
-		path: "/request/:id",
-		name: "Request",
-		component: () => import("../views/RequestView.vue"),
-		meta: {
-			layout: "main",
 			auth: true,
 		},
 	},
 	{
 		path: "/auth",
-		name: "Auth",
-		component: () => import("../views/AuthView.vue"),
+		component: AuthLayout,
+		children: [
+			{
+				path: "",
+				name: "Auth",
+				component: AuthView,
+			},
+		],
 		meta: {
-			layout: "auth",
 			auth: false,
 		},
 	},
@@ -48,16 +52,12 @@ const router = createRouter({
 	routes,
 });
 
-router.beforeEach((to, from, next) => {
+router.beforeEach((to) => {
 	const authStore = useAuthStore();
 	const requireAuth = to.meta.auth;
 
-	if (requireAuth && authStore.isAuthenticated) {
-		next();
-	} else if (requireAuth && !authStore.isAuthenticated) {
-		next("/auth?message=auth");
-	} else {
-		next();
+	if (requireAuth && !authStore.isAuthenticated) {
+		return { path: "/auth", query: { message: "auth" } };
 	}
 });
 
