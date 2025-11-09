@@ -6,8 +6,8 @@
 .loader {
 	width: 48px;
 	height: 48px;
-	border: 5px solid #e0e0e0;
-	border-top: 5px solid #ffff2c;
+	border: 5px solid #b5b5b5;
+	border-top: 5px solid #ffd12c;
 	border-radius: 50%;
 	animation: spin 1s linear infinite;
 	margin: 20px auto;

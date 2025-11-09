@@ -17,4 +17,12 @@ export const useErrorStore = defineStore("error", {
 	state: (): ErrorState => ({
 		error: null,
 	}),
+	actions: {
+		setError(error: Error) {
+			this.error = error;
+		},
+		clearError() {
+			this.error = null;
+		},
+	},
 });

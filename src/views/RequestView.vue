@@ -45,10 +45,10 @@
 </template>
 
 <script setup lang="ts">
-import AppLoader from "@/components/AppLoader.vue";
+import AppLoader from "@/components/ui/AppLoader.vue";
 import AppPage from "@/components/AppPage.vue";
 import AppStatus from "@/components/AppStatus.vue";
-import { useRequestStore } from "@/stores/request";
+import { useRequestStore } from "@/stores/requestStore";
 import { currency } from "@/utils/currency";
 import { computed, onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";

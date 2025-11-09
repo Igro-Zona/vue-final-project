@@ -60,7 +60,7 @@
 
 <script setup lang="ts">
 import { useRequestForm } from "@/composables/useRequestForm";
-import { useRequestStore } from "@/stores/request";
+import { useRequestStore } from "@/stores/requestStore";
 
 const emit = defineEmits(["created"]);
 const requestStore = useRequestStore();

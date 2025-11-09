@@ -7,7 +7,7 @@
 
 <script setup lang="ts">
 import type { ToasterProps } from "@nuxt/ui";
-import AppLoader from "@/components/AppLoader.vue";
+import AppLoader from "@/components/ui/AppLoader.vue";
 import { onMounted, ref } from "vue";
 import { useValidateToken } from "@/composables/useValidateToken";
 
@@ -20,9 +20,8 @@ onMounted(() => {
 });
 </script>
 
-<style lang="scss">
-.active-link {
-	font-weight: bolder;
-	text-decoration: underline !important;
+<style>
+li > .active-link {
+	font-weight: 700;
 }
 </style>

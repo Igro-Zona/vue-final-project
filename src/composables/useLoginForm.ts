@@ -1,5 +1,5 @@
 import * as z from "zod";
-import { computed, reactive } from "vue";
+import { computed, reactive, ref } from "vue";
 import { useRouter } from "vue-router";
 import { useAuthStore } from "@/stores/authStore";
 import type { FormSubmitEvent } from "@nuxt/ui";
@@ -25,11 +25,13 @@ export function useLoginForm() {
 	const authStore = useAuthStore();
 	const errorStore = useErrorStore();
 	const loginError = computed(() => errorStore.error);
+	const isSubmitting = ref(false);
 
 	async function onSubmit(event: FormSubmitEvent<Schema>) {
+		isSubmitting.value = true;
 		try {
 			await authStore.login(event.data);
-			errorStore.error = null;
+			errorStore.clearError();
 			router.push("/home");
 		} catch (e: unknown) {
 			if (e instanceof Error) {
@@ -40,8 +42,10 @@ export function useLoginForm() {
 
 			state.email = "";
 			state.password = "";
+		} finally {
+			isSubmitting.value = false;
 		}
 	}
 
-	return { schema, state, onSubmit, loginError };
+	return { schema, state, onSubmit, loginError, isSubmitting };
 }

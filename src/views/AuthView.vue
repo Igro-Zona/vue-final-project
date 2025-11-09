@@ -44,6 +44,7 @@
 		<UButton
 			class="w-full justify-center mt-4 text-md pt-2 pb-2 cursor-pointer"
 			type="submit"
+			:disabled="isSubmitting"
 		>
 			Войти
 		</UButton>
@@ -56,7 +57,7 @@ import { error } from "@/utils/error";
 import { useLoginForm } from "@/composables/useLoginForm";
 import { watch } from "vue";
 
-const { onSubmit, schema, state, loginError } = useLoginForm();
+const { onSubmit, schema, state, loginError, isSubmitting } = useLoginForm();
 const route = useRoute();
 const toast = useToast();
 

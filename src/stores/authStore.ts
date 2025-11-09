@@ -1,7 +1,7 @@
+import type { Schema } from "@/composables/useLoginForm";
 import { defineStore } from "pinia";
 import axios from "axios";
 import { error } from "@/utils/error";
-import type { Schema } from "@/composables/useLoginForm";
 import { useErrorStore } from "./errorStore";
 
 type AuthState = {
@@ -31,20 +31,20 @@ export const useAuthStore = defineStore("auth", {
 			} catch (e: unknown) {
 				const errorStore = useErrorStore();
 				if (axios.isAxiosError(e)) {
-					errorStore.error = {
+					errorStore.setError({
 						title: "Ошибка!",
 						description: error(e.response?.data?.error?.message ?? "Неизвестная ошибка"),
 						color: "error",
 						progress: true,
-					};
+					});
 					throw new Error("Ошибка: " + error(e.response?.data?.error?.message ?? "Неизвестная ошибка"));
 				} else {
-					errorStore.error = {
+					errorStore.setError({
 						title: "Ошибка!",
 						description: String(e),
 						color: "error",
 						progress: true,
-					};
+					});
 					throw new Error("Ошибка: " + String(e));
 				}
 			}
