@@ -1,4 +1,4 @@
-type ErrorCode = "INVALID_LOGIN_CREDENTIALS" | "auth";
+type ErrorCode = "INVALID_LOGIN_CREDENTIALS" | "auth" | string;
 
 const ERROR_CODES: Record<ErrorCode, string> = {
 	INVALID_LOGIN_CREDENTIALS: "Неправильный email или пароль",

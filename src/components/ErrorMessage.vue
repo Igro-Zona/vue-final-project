@@ -17,10 +17,10 @@
 </template>
 
 <script setup lang="ts">
-import { useErrorsStore } from "@/stores/errors";
+import { useErrorStore } from "@/stores/errorStore";
 import { computed } from "vue";
 
-const errorsStore = useErrorsStore();
+const errorsStore = useErrorStore();
 const message = computed(() => errorsStore.getMessage);
 
 const TITLE_MAP = {

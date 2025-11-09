@@ -2,7 +2,7 @@ import requestAxios from "@/axios/request";
 import { defineStore } from "pinia";
 import { computed } from "vue";
 import { useAuthStore } from "./authStore";
-import { useErrorsStore } from "./errors";
+import { useErrorStore } from "./errorStore";
 
 export const useRequestStore = defineStore("request", {
 	state: () => ({
@@ -20,7 +20,7 @@ export const useRequestStore = defineStore("request", {
 		},
 
 		async create(payload: any) {
-			const errorsStore = useErrorsStore();
+			const errorsStore = useErrorStore();
 			try {
 				const authStore = useAuthStore();
 				const token = computed(() => authStore.token);

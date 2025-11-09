@@ -1,8 +1,8 @@
 <template>
-	<div class="container">
+	<UContainer class="mt-4">
 		<ErrorMessage />
 		<RouterView />
-	</div>
+	</UContainer>
 </template>
 
 <script setup lang="ts">

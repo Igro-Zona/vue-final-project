@@ -11,3 +11,7 @@ npm-debug.log*
 .env.production
 # text files
 *.txt
+
+# Auto-generated type declarations
+auto-imports.d.ts
+components.d.ts

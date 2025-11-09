@@ -1,56 +1,78 @@
 <template>
-	<form
-		class="card"
-		data-theme="light"
-		@submit.prevent="onSubmit"
+	<UForm
+		class="bg-muted rounded-xl border border-primary p-4"
+		:schema="schema"
+		:state="state"
+		@submit="onSubmit"
 	>
-		<h1>Войти в систему</h1>
+		<div class="flex justify-between items-center">
+			<h1 class="text-4xl font-bold">Войти в систему</h1>
+			<UColorModeButton class="cursor-pointer hover:bg-accented" />
+		</div>
 
-		<fieldset>
-			<label for="email">Email</label>
-			<input
-				id="email"
+		<UFormField
+			class="mt-4"
+			label="Email"
+			name="email"
+			required
+			size="xl"
+		>
+			<UInput
+				class="w-full"
+				placeholder="Введите ваш email"
 				type="email"
 				autocomplete="email"
-				:aria-invalid="eError ? true : false"
-				v-model="email"
-				@blur="eBlur"
+				v-model="state.email"
 			/>
-			<small v-if="eError">{{ eError }}</small>
+		</UFormField>
 
-			<label for="password">Пароль</label>
-			<input
-				id="password"
+		<UFormField
+			class="mt-4"
+			label="Пароль"
+			name="password"
+			required
+			size="xl"
+		>
+			<UInput
+				class="w-full"
+				placeholder="Введите ваш пароль"
 				type="password"
 				autocomplete="current-password"
-				:aria-invalid="pError ? true : false"
-				v-model="password"
-				@blur="pBlur"
-			/>
-			<small v-if="pError">{{ pError }}</small>
-		</fieldset>
+				v-model="state.password"
+		/></UFormField>
 
-		<button
+		<UButton
+			class="w-full justify-center mt-4 text-md pt-2 pb-2 cursor-pointer"
 			type="submit"
-			:disabled="isSubmitting"
 		>
 			Войти
-		</button>
-	</form>
+		</UButton>
+	</UForm>
 </template>
 
 <script setup lang="ts">
-import { useLoginForm } from "@/composables/useLoginForm";
-import { useErrorsStore } from "@/stores/errors";
-import { error } from "@/utils/error";
 import { useRoute } from "vue-router";
+import { error } from "@/utils/error";
+import { useLoginForm } from "@/composables/useLoginForm";
+import { watch } from "vue";
 
+const { onSubmit, schema, state, loginError } = useLoginForm();
 const route = useRoute();
-const errorsStore = useErrorsStore();
+const toast = useToast();
+
+watch(loginError, (newError) => {
+	if (newError) {
+		toast.add(newError);
+	}
+});
 
 if (route.query.message) {
-	errorsStore.setMessage({ value: error(route.query.message), type: "warning" }, 4000);
+	const errorMessage = route.query.message as string;
+	toast.add({
+		title: "Осторожно!",
+		description: error(errorMessage),
+		progress: true,
+		color: "warning",
+	});
 }
-
-const { isSubmitting, onSubmit, email, eError, eBlur, password, pError, pBlur } = useLoginForm();
 </script>
