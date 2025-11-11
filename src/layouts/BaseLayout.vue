@@ -1,7 +1,9 @@
 <template>
-	<UContainer class="mt-4">
-		<RouterView />
-	</UContainer>
+	<UMain as="main">
+		<UContainer class="mt-4">
+			<RouterView />
+		</UContainer>
+	</UMain>
 </template>
 
 <script setup lang="ts">

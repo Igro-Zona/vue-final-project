@@ -1,25 +1,30 @@
 <template>
-	<div
+	<UBreadcrumb
 		class="breadcrumbs"
+		:items="items"
 		v-if="back"
 	>
-		<RouterLink to="/">На главную</RouterLink>
-	</div>
-	<div
-		class="card"
-		data-theme="light"
-	>
-		<div class="card-title">
-			<h2>{{ title }}</h2>
-			<slot name="header"></slot>
-		</div>
+		<template #item>
+			<RouterLink
+				to="/home"
+				class="hover:opacity-90"
+				>{{ `<-` }} На главную</RouterLink
+			>
+		</template>
+	</UBreadcrumb>
 
-		<slot></slot>
+	<div class="flex justify-between items-center">
+		<h2 class="text-2xl font-bold">{{ title }}</h2>
+		<slot name="header"></slot>
 	</div>
+
+	<slot></slot>
 </template>
 
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
+import { ref } from "vue";
+import type { BreadcrumbItem } from "@nuxt/ui";
 
 const props = defineProps({
 	title: {
@@ -32,26 +37,11 @@ const props = defineProps({
 	},
 });
 
+const items = ref<BreadcrumbItem[]>([
+	{
+		label: "На главную",
+	},
+]);
+
 document.title = `${props.title} | Tinkoff`;
 </script>
-
-<style scoped>
-.card-title {
-	display: flex;
-	justify-content: space-between;
-}
-
-.breadcrumbs > a {
-	color: white;
-	text-decoration: none;
-	position: relative;
-}
-
-.breadcrumbs > a::before {
-	content: "* ";
-	position: absolute;
-	left: -20px;
-	top: -10px;
-	font-size: 40px;
-}
-</style>

@@ -1,11 +1,14 @@
 <template>
 	<h3
-		class="text"
+		class="text-center"
 		v-if="requests.length === 0"
 	>
 		Заявок пока нет
 	</h3>
-	<table v-else>
+	<table
+		class="mt-2"
+		v-else
+	>
 		<thead>
 			<tr>
 				<th>#</th>
@@ -32,12 +35,16 @@
 						custom
 						:to="{ name: 'Request', params: { id: response.id } }"
 					>
-						<button
-							class="contrast"
-							@click="navigate"
+						<UButton
+							class="cursor-pointer pt-3 pb-3 pl-4 pr-4"
+							@click="
+								(e) => {
+									void navigate(e);
+								}
+							"
 						>
 							Открыть
-						</button>
+						</UButton>
 					</RouterLink>
 				</td>
 			</tr>
@@ -54,7 +61,19 @@ const { requests } = defineProps(["requests"]);
 </script>
 
 <style scoped>
-.text {
+table {
+	border-collapse: collapse;
+	width: 100%;
+	font-size: 18px;
+}
+table,
+th,
+td {
+	border: 1px solid rgb(91, 91, 96);
+}
+th,
+td {
+	padding: 16px;
 	text-align: center;
 }
 </style>

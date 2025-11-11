@@ -6,12 +6,13 @@
 		title="Список заявок"
 	>
 		<template #header>
-			<button
+			<UButton
+				class="cursor-pointer pt-3 pb-3 pl-4 pr-4"
 				type="button"
 				@click="modal = true"
 			>
 				Создать
-			</button>
+			</UButton>
 		</template>
 
 		<RequestFilter v-model="filter" />

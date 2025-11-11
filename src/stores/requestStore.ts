@@ -6,7 +6,7 @@ import requestAxios from "@/axios/request";
 export type Request = {
 	amount: number;
 	fio: string;
-	id: string;
+	id: string | string[] | undefined;
 	phone: string;
 	status: string;
 };
@@ -54,6 +54,7 @@ export const useRequestStore = defineStore("request", {
 						progress: true,
 					});
 				}
+				throw new Error();
 			}
 		},
 		async load() {
@@ -106,6 +107,7 @@ export const useRequestStore = defineStore("request", {
 						progress: true,
 					});
 				}
+				throw new Error();
 			}
 		},
 		async remove(id: string | string[] | undefined) {
@@ -135,6 +137,7 @@ export const useRequestStore = defineStore("request", {
 						progress: true,
 					});
 				}
+				throw new Error();
 			}
 		},
 		async update(request: Request) {
@@ -164,6 +167,7 @@ export const useRequestStore = defineStore("request", {
 						progress: true,
 					});
 				}
+				throw new Error();
 			}
 		},
 	},

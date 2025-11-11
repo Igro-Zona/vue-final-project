@@ -1,15 +1,29 @@
 <template>
-	<span :class="['badge', className]">{{ text }}</span>
+	<UBadge
+		class="pl-4 pr-4 rounded-2xl"
+		variant="subtle"
+		:color="color"
+		>{{ text }}</UBadge
+	>
 </template>
 
 <script setup lang="ts">
-import { ref, toRefs, watch } from "vue";
+import { computed, toRefs } from "vue";
 
-const STATUS_MAP: Record<string, string> = {
+type Colors = "success" | "error" | "warning";
+
+const STATUS_TEXT_MAP: Record<string, string> = {
 	active: "Активен",
 	done: "Завершен",
 	cancelled: "Отменен",
 	pending: "Выполняется",
+};
+
+const STATUS_COLOR_MAP: Record<string, Colors> = {
+	active: "success",
+	done: "success",
+	cancelled: "error",
+	pending: "warning",
 };
 
 const props = defineProps({
@@ -24,33 +38,6 @@ const props = defineProps({
 
 const { type } = toRefs(props);
 
-const text = ref(STATUS_MAP[type.value]);
-const className = ref(type);
-
-watch(type, (value) => {
-	className.value = value;
-	text.value = STATUS_MAP[value];
-});
+const text = computed(() => STATUS_TEXT_MAP[type.value]);
+const color = computed(() => STATUS_COLOR_MAP[type.value]);
 </script>
-
-<style scoped>
-.badge {
-	font-size: 16px;
-	border: 1px solid currentColor;
-	padding: 4px 10px;
-	border-radius: 16px;
-}
-
-.done,
-.active {
-	color: green;
-}
-
-.cancelled {
-	color: red;
-}
-
-.pending {
-	color: orange;
-}
-</style>
