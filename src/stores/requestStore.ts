@@ -26,7 +26,7 @@ export const useRequestStore = defineStore("request", {
 		addRequest(request: Request) {
 			this.requests.push(request);
 		},
-		async create(payload: Request) {
+		async create(payload: Omit<Request, "id">) {
 			const authStore = useAuthStore();
 			const errorStore = useErrorStore();
 			try {
@@ -35,7 +35,7 @@ export const useRequestStore = defineStore("request", {
 				errorStore.setError({
 					title: "Отлично!",
 					description: "Заявка успешно создана",
-					color: "primary",
+					color: "success",
 					progress: true,
 				});
 			} catch (e: unknown) {
@@ -61,9 +61,10 @@ export const useRequestStore = defineStore("request", {
 			const authStore = useAuthStore();
 			try {
 				const { data } = await requestAxios.get(`/requests.json?auth=${authStore.token}`);
-				const requests = Object.keys(data).map((id) => ({ ...data[id], id }));
-				console.log(requests);
-				this.setRequests(requests);
+				if (data) {
+					const requests = Object.keys(data).map((id) => ({ ...data[id], id }));
+					this.setRequests(requests);
+				}
 			} catch (e: unknown) {
 				const errorStore = useErrorStore();
 				if (e instanceof Error) {
@@ -118,7 +119,7 @@ export const useRequestStore = defineStore("request", {
 				errorStore.setError({
 					title: "Отлично!",
 					description: "Заявка удалена",
-					color: "primary",
+					color: "success",
 					progress: true,
 				});
 			} catch (e: unknown) {
@@ -137,7 +138,6 @@ export const useRequestStore = defineStore("request", {
 						progress: true,
 					});
 				}
-				throw new Error();
 			}
 		},
 		async update(request: Request) {

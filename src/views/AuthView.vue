@@ -7,7 +7,10 @@
 	>
 		<div class="flex justify-between items-center">
 			<h1 class="text-4xl font-bold">Войти в систему</h1>
-			<UColorModeButton class="cursor-pointer hover:bg-accented" />
+			<UColorModeButton
+				class="cursor-pointer hover:bg-accented"
+				variant="subtle"
+			/>
 		</div>
 
 		<UFormField

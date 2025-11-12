@@ -1,5 +1,6 @@
 <template>
 	<UHeader
+		:toggle="true"
 		title="Tinkoff"
 		class="border-b-black border-b-2 bg-primary-300 text-black"
 	>
@@ -30,14 +31,6 @@
 					</li>
 					<li>
 						<a
-							href="#!"
-							class="text-xl underline hover:opacity-70"
-							@click.prevent="sidebarStore.toogle"
-							>Сообщения</a
-						>
-					</li>
-					<li>
-						<a
 							href="/auth"
 							class="text-xl underline hover:opacity-70"
 							@click.prevent="logout"
@@ -47,21 +40,48 @@
 				</ul>
 			</nav>
 			<UColorModeButton
-				class="cursor-pointer hover:bg-primary-400 ml-2"
-				color="error"
+				class="cursor-pointer ml-2"
+				color="neutral"
+				variant="subtle"
 			/>
+		</template>
+		<template #toggle>
+			<USlideover
+				title="Интересные Новости"
+				:close="{
+					class: 'cursor-pointer',
+				}"
+			>
+				<UButton
+					class="cursor-pointer ml-2"
+					icon="i-lucide-menu"
+					color="neutral"
+					variant="subtle"
+				></UButton>
+				<template #body>
+					<div class="flex flex-col gap-4">
+						<p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Amet, explicabo.</p>
+						<p>
+							Lorem ipsum dolor, sit amet consectetur adipisicing elit. Temporibus nisi facilis tempore
+							minima velit, soluta incidunt cumque accusamus dolor deserunt?
+						</p>
+						<p>
+							Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem incidunt esse neque,
+							voluptatum facilis debitis.
+						</p>
+					</div>
+				</template>
+			</USlideover>
 		</template>
 	</UHeader>
 </template>
 
 <script setup lang="ts">
 import { useAuthStore } from "@/stores/authStore";
-import { useSidebarStore } from "@/stores/sidebar";
 import { RouterLink, useRouter } from "vue-router";
 
 const router = useRouter();
 const authStore = useAuthStore();
-const sidebarStore = useSidebarStore();
 
 function logout() {
 	authStore.logout();

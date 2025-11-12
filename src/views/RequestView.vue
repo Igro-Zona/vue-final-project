@@ -106,14 +106,12 @@ onMounted(async () => {
 
 const router = useRouter();
 async function remove() {
-	try {
-		await requestStore.remove(id);
-		router.push("/");
-	} catch {
-		if (errorStore.error) {
-			toast.add(errorStore.error);
-		}
+	await requestStore.remove(id);
+	if (errorStore.error) {
+		toast.add(errorStore.error);
 	}
+	errorStore.clearError();
+	router.push("/");
 }
 
 async function update() {
